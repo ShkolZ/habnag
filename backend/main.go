@@ -4,7 +4,7 @@ import (
 	"log"
 	"net/http"
 
-	"github.com/ShkolZ/habnag/backend/handlers"
+	"github.com/ShkolZ/habnag/backend/internal/handlers"
 )
 
 func main() {

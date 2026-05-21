@@ -1,0 +1,206 @@
+@import "tailwindcss";
+
+/* ============================================================
+   HabNag Design Tokens
+   ============================================================ */
+:root {
+  --bg:             #0e0e0e;
+  --surface:        #161616;
+  --surface-2:      #1e1e1e;
+  --surface-3:      #252525;
+  --border:         #2a2a2a;
+  --border-2:       #3a3a3a;
+
+  --red:            #ff4444;
+  --red-dim:        #cc2222;
+  --red-glow:       rgba(255,68,68,0.18);
+  --red-glow-2:     rgba(255,68,68,0.35);
+
+  --green:          #22c55e;
+  --green-glow:     rgba(34,197,94,0.18);
+
+  --amber:          #f59e0b;
+  --blue:           #3b82f6;
+
+  --text:           #f0f0f0;
+  --text-2:         #a0a0a0;
+  --text-3:         #606060;
+
+  --font:           'Inter', system-ui, sans-serif;
+
+  --r-sm:  0.375rem;
+  --r-md:  0.625rem;
+  --r-lg:  0.875rem;
+  --r-xl:  1.25rem;
+  --r-2xl: 1.75rem;
+
+  --t-fast:   120ms cubic-bezier(0.4,0,0.2,1);
+  --t-normal: 220ms cubic-bezier(0.4,0,0.2,1);
+  --t-slow:   360ms cubic-bezier(0.4,0,0.2,1);
+}
+
+/* ============================================================
+   Base overrides (run AFTER tailwind preflight via @layer base)
+   ============================================================ */
+@layer base {
+  html {
+    font-size: 16px;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    font-family: var(--font);
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.6;
+    min-height: 100vh;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  #root {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+
+  ::-webkit-scrollbar        { width: 5px; height: 5px; }
+  ::-webkit-scrollbar-track  { background: var(--bg); }
+  ::-webkit-scrollbar-thumb  { background: var(--border-2); border-radius: 99px; }
+
+  ::selection { background: var(--red-glow-2); color: var(--text); }
+
+  :focus-visible {
+    outline: 2px solid var(--red);
+    outline-offset: 3px;
+    border-radius: var(--r-sm);
+  }
+}
+
+/* ============================================================
+   Components (declared in @layer so Tailwind utilities win)
+   ============================================================ */
+@layer components {
+
+  /* ── Glassmorphism ─────────────────────────────────────── */
+  .glass {
+    background: rgba(22, 22, 22, 0.8);
+    backdrop-filter: blur(16px) saturate(1.2);
+    -webkit-backdrop-filter: blur(16px) saturate(1.2);
+    border: 1px solid var(--border);
+  }
+
+  .glass-red {
+    background: rgba(255, 68, 68, 0.06);
+    backdrop-filter: blur(12px);
+    border: 1px solid rgba(255, 68, 68, 0.25);
+  }
+
+  /* ── Gradient text ─────────────────────────────────────── */
+  .gradient-text {
+    background: linear-gradient(135deg, #ffffff 30%, var(--red) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .gradient-text-green {
+    background: linear-gradient(135deg, #ffffff 30%, var(--green) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* ── Glow ──────────────────────────────────────────────── */
+  .glow-red   { box-shadow: 0 0 24px var(--red-glow), 0 0 48px rgba(255,68,68,0.08); }
+  .glow-green { box-shadow: 0 0 24px var(--green-glow); }
+  .text-glow  { text-shadow: 0 0 32px var(--red-glow-2); }
+
+  /* ── Heatmap cells ─────────────────────────────────────── */
+  .heat-0      { background-color: var(--surface-2); }
+  .heat-1      { background-color: rgba(34,197,94,0.15); }
+  .heat-2      { background-color: rgba(34,197,94,0.35); }
+  .heat-3      { background-color: rgba(34,197,94,0.60); }
+  .heat-4      { background-color: rgba(34,197,94,0.85); }
+  .heat-missed { background-color: rgba(255,68,68,0.35); }
+
+  /* ── Habit card ────────────────────────────────────────── */
+  .habit-card {
+    transition: transform var(--t-normal), border-color var(--t-normal), box-shadow var(--t-normal);
+  }
+  .habit-card:hover   { transform: translateY(-2px); }
+  .habit-card.missed    { border-color: rgba(255,68,68,0.45) !important; }
+  .habit-card.completed { border-color: rgba(34,197,94,0.45) !important; }
+
+  /* ── Sidebar links ─────────────────────────────────────── */
+  .sidebar-link {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.55rem 0.85rem;
+    border-radius: var(--r-md);
+    color: var(--text-2);
+    font-weight: 500;
+    font-size: 0.875rem;
+    line-height: 1.4;
+    transition: background var(--t-fast), color var(--t-fast), border-color var(--t-fast);
+    text-decoration: none;
+    cursor: pointer;
+    border: 1px solid transparent;
+    width: 100%;
+  }
+  .sidebar-link:hover {
+    background-color: var(--surface-3);
+    color: var(--text);
+  }
+  .sidebar-link.active {
+    background-color: var(--red-glow);
+    color: var(--red);
+    border-color: rgba(255,68,68,0.25);
+  }
+
+  /* ── Progress ring ─────────────────────────────────────── */
+  .progress-ring__circle {
+    transition: stroke-dashoffset 0.5s ease-in-out;
+    transform-origin: 50% 50%;
+    transform: rotate(-90deg);
+  }
+}
+
+/* ============================================================
+   Keyframe Animations (outside layers — global scope)
+   ============================================================ */
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes shake {
+  0%,100% { transform: translateX(0); }
+  20%     { transform: translateX(-6px); }
+  40%     { transform: translateX(6px); }
+  60%     { transform: translateX(-4px); }
+  80%     { transform: translateX(4px); }
+}
+@keyframes pulse-red {
+  0%,100% { box-shadow: 0 0 0 0 rgba(255,68,68,0.4); }
+  50%     { box-shadow: 0 0 0 8px transparent; }
+}
+@keyframes flame {
+  0%,100% { transform: scaleY(1) rotate(-2deg); }
+  50%     { transform: scaleY(1.1) rotate(2deg); }
+}
+@keyframes streak-glow {
+  0%,100% { text-shadow: 0 0 8px rgba(34,197,94,0.4); }
+  50%     { text-shadow: 0 0 24px rgba(34,197,94,0.7); }
+}
+@keyframes float {
+  0%,100% { transform: translateY(0); }
+  50%     { transform: translateY(-8px); }
+}
+
+.animate-fade-in-up { animation: fadeInUp 0.45s ease both; }
+.animate-shake      { animation: shake 0.5s ease; }
+.animate-pulse-red  { animation: pulse-red 2s infinite; }
+.animate-flame      { animation: flame 1.5s ease-in-out infinite; }
+.animate-streak     { animation: streak-glow 2s ease-in-out infinite; }
+.animate-float      { animation: float 3s ease-in-out infinite; }
